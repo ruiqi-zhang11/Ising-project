@@ -5,9 +5,9 @@ Welcome to the repository for the **2D Ising Model Phase Transition Recognition*
 ## Executive Summary
 The two-dimensional Ising model is a paradigmatic system in statistical physics, exhibiting a continuous order-disorder phase transition near the critical temperature $T_c = 2\ln(1+\sqrt{2}) J/k_B \approx 2.269 J/k_B$. Traditionally, recognizing this transition relies on explicit calculations of thermodynamic observables (e.g., magnetization). 
 
-This project demonstrates a **"Science for AI / AI for Science"** approach:
+Key Contributions & Methodologies:
 * **Physical Data Generation:** Utilized the Metropolis Monte Carlo algorithm to simulate a $32 \times 32$ 2D Ising spin lattice, generating 8,000 thermal equilibrium spin configurations across diverse temperature regimes.
-* **Deep Learning Architecture:** Architected and trained a custom 3-layer CNN from scratch using PyTorch to classify the system into ordered (ferromagnetic) and disordered (paramagnetic) phases.
+* **Deep Learning Architecture:** Designed and trained a custom 3-layer CNN from scratch using PyTorch to classify the system into ordered (ferromagnetic) and disordered (paramagnetic) phases.
 * **Unsupervised Feature Extraction & Physics Insight:** The trained CNN achieved **100% classification accuracy** on the test set. More importantly, when extrapolating the model to the unseen critical region, the network's output probability curve spontaneously exhibited a sharp S-shaped transition. The predicted critical temperature $T_c \approx 2.27 J/k_B$ deviates by only **0.04%** from Onsager's exact analytical solution, proving the network's capacity to autonomously learn physical order parameters.
 
 ---
