@@ -54,8 +54,8 @@ python ising_visualize.py
 ## Summary of Results
 
 - **Classification accuracy:** The CNN reaches 100% validation accuracy within the first epoch (and zero errors across all 8,000 dataset samples), as the training and validation temperatures lie well outside the critical window.
-- **Critical temperature estimate:** Across the unseen critical region ($2.0 < T < 2.5~J/k_B$), $P(\text{ordered})$ follows a sharp sigmoid drop from $1.000$ ($T < 2.1~J/k_B$) to $0.000$ ($T > 2.4~J/k_B$). Taking the midpoint $P(\text{ordered}) = 0.5$ yields $T_c^{\text{CNN}} \approx 2.27~J/k_B$, numerically close to Onsager's exact value ($2.269~J/k_B$).
+- **Critical temperature estimate:** Across the unseen critical region ($2.0 < T < 2.5$ $J/k_B$), $P(\text{ordered})$ follows a sharp sigmoid drop from $1.000$ ($T < 2.1$ $J/k_B$) to $0.000$ ($T > 2.4$ $J/k_B$). Taking the midpoint $P(\text{ordered}) = 0.5$ yields $T_c^{\text{CNN}} \approx 2.27$ $J/k_B$, numerically close to Onsager's exact value ($2.269$ $J/k_B$).
 
-[Appendix/results/fig3_acc_vs_T.png]
+<img src="Appendix/results/fig3_acc_vs_T.png" alt="CNN Output vs Temperature" width="650">
 
 *Note: In `Appendix/results/`, `fig3_acc_vs_T.png` and `fig4_confusion_matrix.png` correspond to Figure 4 and Figure 3 in the report, respectively.*
