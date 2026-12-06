@@ -12,12 +12,12 @@ Full report: [`2D_Ising_Phase_Transition_CNN.pdf`](./2D_Ising_Phase_Transition_C
 
 ## Repository Structure
 
-- `ising_mc.py`: Metropolis Monte Carlo simulation on a $32 \times 32$ lattice with periodic boundary conditions. Generates 8,000 equilibrated spin configurations (500 per temperature across 16 temperatures) and saves them to `data/`.
-- `ising_cnn.py`: PyTorch dataset wrapper, 3-layer CNN (`IsingCNN`), and training/validation loop (80/20 split, Adam optimizer, cross-entropy loss, 20 epochs). Saves model weights and training logs to `results/`.
-- `ising_visualize.py`: Loads the trained model, evaluates it on 30 evenly spaced temperatures across $T \in [1.0, 4.0]\, J/k_B$ (200 configurations per temperature), and generates all figures in `results/`.
-- `data/`: Generated `.npy` arrays (`configs.npy`, `labels.npy`, `temps.npy`).
-- `results/`: Saved weights (`cnn_model.pth`), loss/accuracy logs, and output plots.
 - `2D_Ising_Phase_Transition_CNN.pdf`: Project report with methodology, results, and code appendices.
+- `Appendix/ising_mc.py`: Metropolis Monte Carlo simulation on a $32 \times 32$ lattice with periodic boundary conditions. Generates 8,000 equilibrated spin configurations (500 per temperature across 16 temperatures) and saves them to `Appendix/data/`.
+- `Appendix/ising_cnn.py`: PyTorch dataset wrapper, 3-layer CNN (`IsingCNN`), and training/validation loop (80/20 split, Adam optimizer, cross-entropy loss, 20 epochs). Saves model weights and training logs to `Appendix/results/`.
+- `Appendix/ising_visualize.py`: Loads the trained model, evaluates it on 30 evenly spaced temperatures across $T \in [1.0, 4.0]$ $J/k_B$ (200 configurations per temperature), and generates all figures in `Appendix/results/`.
+- `Appendix/data/`: Generated `.npy` arrays (`configs.npy`, `labels.npy`, `temps.npy`).
+- `Appendix/results/`: Saved weights (`cnn_model.pth`), loss/accuracy logs, and output plots.
 
 ## Requirements
 
@@ -36,9 +36,11 @@ pip install torch numpy matplotlib seaborn scikit-learn
 
 ## Usage
 
-Run the three scripts in order:
+Run the three scripts from inside the `Appendix/` directory:
 
 ```bash
+cd Appendix
+
 # 1. Generate equilibrium spin configurations (8,000 samples)
 python ising_mc.py
 
@@ -54,6 +56,6 @@ python ising_visualize.py
 - **Classification accuracy:** The CNN reaches 100% validation accuracy within the first epoch (and zero errors across all 8,000 dataset samples), as the training and validation temperatures lie well outside the critical window.
 - **Critical temperature estimate:** Across the unseen critical region ($2.0 < T < 2.5~J/k_B$), $P(\text{ordered})$ follows a sharp sigmoid drop from $1.000$ ($T < 2.1~J/k_B$) to $0.000$ ($T > 2.4~J/k_B$). Taking the midpoint $P(\text{ordered}) = 0.5$ yields $T_c^{\text{CNN}} \approx 2.27~J/k_B$, numerically close to Onsager's exact value ($2.269~J/k_B$).
 
-[./results/fig3_acc_vs_T.png]
+[Appendix/results/fig3_acc_vs_T.png]
 
-*Note: In `results/`, `fig3_acc_vs_T.png` and `fig4_confusion_matrix.png` correspond to Figure 4 and Figure 3 in the report, respectively.*
+*Note: In `Appendix/results/`, `fig3_acc_vs_T.png` and `fig4_confusion_matrix.png` correspond to Figure 4 and Figure 3 in the report, respectively.*
